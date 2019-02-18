@@ -13,4 +13,4 @@ My main goals were following:
 * compose simple frontend for the feature
 * provide alternative REST access to the CRUD feature
 
-I am going to try to briefly describe relevant key features of Spring Boot and my developement process 
+I am going to try to briefly describe relevant key concepts of Spring Boot and my developement process on [this page](https://github.com/martinprucha/hydrobouda/wiki/Overview-of-key-concepts-and-developement-process).
