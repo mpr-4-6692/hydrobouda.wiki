@@ -1,4 +1,5 @@
 TODO
+* Spring Boot
 * Developement environment setup and tools
 * Project initialization
 * Project structure
