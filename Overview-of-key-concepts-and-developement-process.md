@@ -9,7 +9,10 @@ Spring boot is a module of spring framework which is used to create stand-alone,
 Spring Boot can be used to create Java applications that can be distributed as etiher .jar or .war archive.
 
 ## Components
+
 ![Spring Boot architecture](https://codesjava.com/wp-content/uploads/2018/04/spring-boot-codesjava.jpg)
+
+The picture above illustrates what modules does Spring Boot contain.
 
 ## Main goals
 
@@ -17,6 +20,12 @@ Spring Boot can be used to create Java applications that can be distributed as e
 * Be opinionated out of the box but get out of the way quickly as requirements start to diverge from the defaults.
 * Provide a range of non-functional features that are common to large classes of projects (such as embedded servers, security, metrics, health checks, and externalized configuration).
 * Absolutely no code generation and no requirement for XML configuration.
+
+### What is "opinionated default configuration" mean?
+
+Spring Boot decides on a set of default configured beans which can be overridden if it is needed.
+
+For example if the spring boot starter pom for jpa is included, an in-memory database, a hibernate entity manager, and a simple datasource autoconfigured. 
 
 TODO
 * Spring Boot
