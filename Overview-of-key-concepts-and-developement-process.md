@@ -6,7 +6,7 @@ This page is an attempt to provide a brief summary of key concepts related to Sp
 
 Spring boot is a module of spring framework which is used to create stand-alone, production-grade Spring based Applications with minimum programmer’s efforts. It is developed on top of core spring framework. The main concept behind spring boot is to avoid lot of boilerplate code and configuration to improve development, unit test etc. That includes XML configuration files, definitions of dependencies, server settings etc.
 
-Spring Boot can be used to create Java applications that can be distributed as etiher .jar or .war archive.
+Spring Boot can be used to create Java applications that can be distributed as either .jar or .war archive.
 
 ## Components
 
@@ -21,19 +21,17 @@ The picture above illustrates what modules does Spring Boot contain.
 * Provide a range of non-functional features that are common to large classes of projects (such as embedded servers, security, metrics, health checks, and externalized configuration).
 * Absolutely no code generation and no requirement for XML configuration.
 
-### What is "opinionated default configuration" mean?
-
-Spring Boot decides on a set of default configured beans which can be overridden if it is needed.
-
-For example if the spring boot starter pom for jpa is included, an in-memory database, a hibernate entity manager, and a simple datasource autoconfigured. 
+_Note: What is "opinionated default configuration"?_
+_Spring Boot decides on a set of default configured beans which can be overridden if it is needed._
+_For example if the spring boot starter pom for jpa is included, an in-memory database, a hibernate entity manager, and a simple datasource autoconfigured._
 
 TODO
 * Spring Boot
 * Developement environment, system reqirements, setup and tools
-* Project initialization
+* Project initialization + starters
 * Project structure
 * Dependencies
-* Configuration
+* Configuration + autoconfiguration
 * Profiles
 * Logging (log4j2)
 * Database (H2)
