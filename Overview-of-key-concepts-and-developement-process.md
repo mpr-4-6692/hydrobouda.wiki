@@ -8,19 +8,19 @@ Spring boot is a module of spring framework which is used to create stand-alone,
 
 Spring Boot can be used to create Java applications that can be distributed as etiher .jar or .war archive.
 
-Primary goals of Spring Boot are:
+## Components
+![Spring Boot architecture](https://codesjava.com/wp-content/uploads/2018/04/spring-boot-codesjava.jpg)
+
+## Main goals
+
 * Provide a radically faster and widely accessible getting-started experience for all Spring development.
 * Be opinionated out of the box but get out of the way quickly as requirements start to diverge from the defaults.
 * Provide a range of non-functional features that are common to large classes of projects (such as embedded servers, security, metrics, health checks, and externalized configuration).
 * Absolutely no code generation and no requirement for XML configuration.
 
-![Spring Boot architecture](https://codesjava.com/wp-content/uploads/2018/04/spring-boot-codesjava.jpg)
-
-
-
 TODO
 * Spring Boot
-* Developement environment setup and tools
+* Developement environment, system reqirements, setup and tools
 * Project initialization
 * Project structure
 * Dependencies
