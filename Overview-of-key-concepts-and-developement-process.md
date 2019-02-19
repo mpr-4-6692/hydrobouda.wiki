@@ -6,6 +6,14 @@ This page is an attempt to provide a brief summary of key concepts related to Sp
 
 Spring boot is a module of spring framework which is used to create stand-alone, production-grade Spring based Applications with minimum programmer’s efforts. It is developed on top of core spring framework. The main concept behind spring boot is to avoid lot of boilerplate code and configuration to improve development, unit test etc. That includes XML configuration files, definitions of dependencies, server settings etc.
 
+Spring Boot can be used to create Java applications that can be distributed as etiher .jar or .war archive.
+
+Primary goals of Spring Boot are:
+* Provide a radically faster and widely accessible getting-started experience for all Spring development.
+* Be opinionated out of the box but get out of the way quickly as requirements start to diverge from the defaults.
+* Provide a range of non-functional features that are common to large classes of projects (such as embedded servers, security, metrics, health checks, and externalized configuration).
+* Absolutely no code generation and no requirement for XML configuration.
+
 ![Spring Boot architecture](https://codesjava.com/wp-content/uploads/2018/04/spring-boot-codesjava.jpg)
 
 
