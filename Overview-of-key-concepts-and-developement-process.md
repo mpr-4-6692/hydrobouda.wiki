@@ -42,8 +42,12 @@ Spring Boot can be used in the same way as any other standard Java library. To d
 Although retrieved Spring Boot jars can just be copied to project, much better way is tu use a build tool of choice to manage dependencies.
 
 ### Maven
+
+TODO
+
 ### Gradle
-### CLI
+
+Spring Boot is compatible with Gradle 4.4 and later. Gradle way is similar to Maven way. Spring Boot dependencies can be declared by using the org.springframework.boot group. Typically, project declares dependencies to one or more "Starters". Spring Boot provides a useful Gradle plugin that can be used to simplify dependency declarations and to create executable jars.
 
 # Project
 ## Developement environment and tools
