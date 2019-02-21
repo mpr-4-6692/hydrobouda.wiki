@@ -47,8 +47,7 @@ Spring Boot is compatible with Apache Maven 3.3 or above. Spring Boot dependenci
 
 The following listing example a typical pom.xml file:
 
-`
-<?xml version="1.0" encoding="UTF-8"?>
+`<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
@@ -82,8 +81,8 @@ The following listing example a typical pom.xml file:
 		</plugins>
 	</build>
 
-</project>
-`
+</project>`
+
 ### Gradle
 
 Spring Boot is compatible with Gradle 4.4 and later. Gradle way is similar to Maven way. Spring Boot dependencies can be declared by using the org.springframework.boot group. Typically, project declares dependencies to one or more "Starters". Spring Boot provides a useful Gradle plugin that can be used to simplify dependency declarations and to create executable jars.
