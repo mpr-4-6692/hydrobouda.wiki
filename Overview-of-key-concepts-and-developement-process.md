@@ -31,10 +31,20 @@ To be able to use Spring Boot in it version vesion 2.1.3.RELEASE, which is the l
 * Java 8 / 9 / 10 / 11 is available
 * Spring Framework 5.1.5.RELEASE is avalilable
 
-## Developement Envt
+## Developement Environment and tools
 
-Respecting given rules there are 
+Respecting system requirements of Spring Boot described above, I prepared my developement environment for the project. Its main components are:
 
+* openjdk-11.0.2
+* Eclipse 2018-12
+* Spring Tools 4 for Spring Boot 4.1.1.RELEASE (eclipse plugin)
+
+Other tools that I prepared are:
+
+* GitHub repository for project
+* SourceTree
+* Postman
+* Visual Studio Code
 
 TODO
 * Spring Boot
