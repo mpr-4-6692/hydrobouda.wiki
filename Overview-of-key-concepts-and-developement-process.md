@@ -45,12 +45,12 @@ Although retrieved Spring Boot jars can just be copied to project, much better w
 
 Spring Boot is compatible with Apache Maven 3.3 or above. Spring Boot dependencies use the org.springframework.boot groupId. Typically, project's Maven POM file inherits from the spring-boot-starter-parent project and declares dependencies to one or more "Starters". Spring Boot also provides an optional Maven plugin to create executable jars.
 
-The following listing example a typical pom.xml file:
+The following example shows a typical pom.xml file:
 
-`<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
+    <?xml version="1.0" encoding="UTF-8"?>
+    <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
 
 	<groupId>com.example</groupId>
 	<artifactId>myproject</artifactId>
@@ -80,8 +80,7 @@ The following listing example a typical pom.xml file:
 			</plugin>
 		</plugins>
 	</build>
-
-</project>`
+    </project>
 
 ### Gradle
 
