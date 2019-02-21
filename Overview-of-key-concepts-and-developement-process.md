@@ -31,8 +31,22 @@ To be able to use Spring Boot in it version vesion 2.1.3.RELEASE, which is the l
 * Java 8 / 9 / 10 / 11 is available
 * Spring Framework 5.1.5.RELEASE is avalilable
 
+## How to install Spring Boot?
+
+There are several ways how to incorporate Spring Boot into the project. This section briefy describes some of them. 
+
+### Manual
+
+Spring Boot can be used in the same way as any other standard Java library. To do so, appropriate spring-boot-*.jar files have to be included on classpath. Spring Boot does not require any special tools integration, so any IDE or editor can be used. Also, there is nothing special about a Spring Boot application, so a Spring Boot application can be run and debugged as other Java program.
+
+Although retrieved Spring Boot jars can just be copied to project, much better way is tu use a build tool of choice to manage dependencies.
+
+### Maven
+### Gradle
+### CLI
+
 # Project
-## Developement Environment and tools
+## Developement environment and tools
 
 Respecting system requirements of Spring Boot described above, I prepared my developement environment for the project. Its main components are:
 
