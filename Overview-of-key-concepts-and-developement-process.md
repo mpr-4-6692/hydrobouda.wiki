@@ -43,8 +43,47 @@ Although retrieved Spring Boot jars can just be copied to project, much better w
 
 ### Maven
 
-TODO
+Spring Boot is compatible with Apache Maven 3.3 or above. Spring Boot dependencies use the org.springframework.boot groupId. Typically, project's Maven POM file inherits from the spring-boot-starter-parent project and declares dependencies to one or more "Starters". Spring Boot also provides an optional Maven plugin to create executable jars.
 
+The following listing example a typical pom.xml file:
+
+`
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.example</groupId>
+	<artifactId>myproject</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+
+	<!-- Inherit defaults from Spring Boot -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>2.1.3.RELEASE</version>
+	</parent>
+
+	<!-- Add typical dependencies for a web application -->
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+	</dependencies>
+
+	<!-- Package as an executable jar -->
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+`
 ### Gradle
 
 Spring Boot is compatible with Gradle 4.4 and later. Gradle way is similar to Maven way. Spring Boot dependencies can be declared by using the org.springframework.boot group. Typically, project declares dependencies to one or more "Starters". Spring Boot provides a useful Gradle plugin that can be used to simplify dependency declarations and to create executable jars.
