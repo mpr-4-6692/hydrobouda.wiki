@@ -25,6 +25,17 @@ _Note: What is "opinionated default configuration"?_
 _Spring Boot decides on a set of default configured beans which can be overridden if it is needed._
 _For example if the spring boot starter pom for jpa is included, an in-memory database, a hibernate entity manager, and a simple datasource autoconfigured._
 
+## System requirements
+To be able to use Spring Boot in it version vesion 2.1.3.RELEASE, which is the latest version in the time of writing this section, it is required to fulfill a few simple conditions:
+
+* Java 8 / 9 / 10 / 11 is available
+* Spring Framework 5.1.5.RELEASE is avalilable
+
+## Developement Envt
+
+Respecting given rules there are 
+
+
 TODO
 * Spring Boot
 * Developement environment, system reqirements, setup and tools
