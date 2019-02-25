@@ -96,19 +96,20 @@ A traditional manual approach of creating a project folder with appropriate init
 
 Based on given input, web page is able to generate an archive containig project folder with appropriate structure of directories and files that is ready to be imported to IDE.
 
-Input for project generation inludes following categories:
+Input for project generation inludes following information divided into categories:
 * Base:
-* * Build tool (Maven / Gradle)
-* * Language (Java / Kotlin / Groovy)
-* * Spring Boot version
+  * Build tool (Maven / Gradle)
+  * Language (Java / Kotlin / Groovy)
+  * Spring Boot version
 * Metadata:
-** Naming (group / artifact / name)
-** Description
-** Packaging
-** Java version
+  * Naming (group / artifact / name)
+  * Description
+  * Packaging
+  * Java version
 * Dependencies
-* ..a broad selection of Spring Boot starters and other dependencies divided further into logical groups (Core, Web, SQL, etc.)
+  * ..a broad selection of Spring Boot starters and other dependencies urther divided into logical groups (Core, Web, SQL, etc.)
 
+## TODO - What are Spring Boot starters?
 
 # Project
 ## Developement environment and tools
