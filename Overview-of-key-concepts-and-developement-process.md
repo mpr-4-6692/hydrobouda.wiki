@@ -98,9 +98,9 @@ Based on given input, web page is able to generate an archive containig project 
 
 Input for project generation inludes following categories:
 * Base:
-** Build tool (Maven / Gradle) - This category contains options th
-** Language (Java / Kotlin / Groovy)
-** Spring Boot version
+* * Build tool (Maven / Gradle)
+* * Language (Java / Kotlin / Groovy)
+* * Spring Boot version
 * Metadata:
 ** Naming (group / artifact / name)
 ** Description
