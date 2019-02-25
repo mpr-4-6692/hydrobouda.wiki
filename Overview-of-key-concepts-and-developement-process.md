@@ -10,7 +10,7 @@ Spring Boot can be used to create Java applications that can be distributed as e
 
 ## Components
 
-![Spring Boot architecture](https://codesjava.com/wp-content/uploads/2018/04/spring-boot-codesjava.jpg)
+![Spring Boot architecture](images/spring_boot_modules.jpg)
 
 The picture above illustrates what modules does Spring Boot contain.
 
@@ -92,7 +92,7 @@ Spring Boot is compatible with Gradle 4.4 and later. Gradle way is similar to Ma
 
 A traditional manual approach of creating a project folder with appropriate initial structure of directories and files is possible but there is an alternative. [Spring Initializr](https://start.spring.io/) web page offers more pleasant experience and is able to hadle this task. 
 
-![Spring Initializr - a simple version](blob:https://pasteboard.co/37d7c62d-9155-400c-921c-f75b053c544b)
+![Spring Initializr - a simple version](images/spring_initializr_simple.png)
 
 Based on given input, web page is able to generate an archive containig project folder with appropriate structure of directories and files that is ready to be imported to IDE.
 
