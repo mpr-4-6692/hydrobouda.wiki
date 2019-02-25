@@ -147,6 +147,7 @@ TODO
 
 # Sources of information
 * [Spring Boot Reference Guide](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/)
+* [Spring Initializr](https://start.spring.io/)
 
 
 
