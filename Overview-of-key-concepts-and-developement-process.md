@@ -90,6 +90,26 @@ Spring Boot is compatible with Gradle 4.4 and later. Gradle way is similar to Ma
 
 ## How to start a new Spring Boot project?
 
+A traditional manual approach of creating a project folder with appropriate initial structure of directories and files is possible but there is an alternative. [Spring Initializr](https://start.spring.io/) web page offers more pleasant experience and is able to hadle this task. 
+
+![Spring Initializr - a simple version](https://pasteboard.co/I2KSqzt.png)
+
+Based on given input, web page is able to generate an archive containig project folder with appropriate structure of directories and files that is ready to be imported to IDE.
+
+Input for project generation inludes following categories:
+* Base:
+** Build tool (Maven / Gradle) - This category contains options th
+** Language (Java / Kotlin / Groovy)
+** Spring Boot version
+* Metadata:
+** Naming (group / artifact / name)
+** Description
+** Packaging
+** Java version
+* Dependencies
+* ..a broad selection of Spring Boot starters and other dependencies divided further into logical groups (Core, Web, SQL, etc.)
+
+
 # Project
 ## Developement environment and tools
 
