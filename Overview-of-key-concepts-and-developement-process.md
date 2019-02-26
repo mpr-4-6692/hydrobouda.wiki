@@ -49,6 +49,7 @@ Spring Boot is compatible with Apache Maven 3.3 or above. Spring Boot dependenci
 
 The following example shows a typical pom.xml file:
 
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -83,12 +84,12 @@ The following example shows a typical pom.xml file:
 		</plugins>
 	</build>
     </project>
-
+```
 ### Gradle
 
 Spring Boot is compatible with Gradle 4.4 and later. Gradle way is similar to Maven way. Spring Boot dependencies can be declared by using the org.springframework.boot group. Typically, project declares dependencies to one or more "Starters". Spring Boot provides a useful Gradle plugin that can be used to simplify dependency declarations and to create executable jars.
 
-## How to start a new Spring Boot project?
+## How to create a new project based on Spring Boot?
 
 A traditional manual approach of creating a project folder with appropriate initial structure of directories and files is possible but there is an alternative. [Spring Initializr](https://start.spring.io/) web page offers more pleasant experience and is able to hadle this task. 
 
@@ -109,7 +110,15 @@ Input for project generation inludes following information divided into categori
 * Dependencies
   * ..a broad selection of Spring Boot starters and other dependencies urther divided into logical groups (Core, Web, SQL, etc.)
 
-## TODO - What are Spring Boot starters?
+## What are Spring Boot starters?
+
+Dependency management is a very important aspect of almost every complex project. Manual approach can be very difficult and can lead to incompatibilities and other unexpected problems.
+
+Spring Boot starters were built to address exactly this problem. Starter POMs are a set of convenient dependency descriptors that can be included in application. They serve as a reliable source for all the Spring and other related technologies that are needed for the project. They eliminate the need to search for copy-paste lots of individual dependency descriptors into the project.
+
+Right now, there is almost 50 existing starters that cover broad range of technologies like database access, logging, embedded application servers etc.
+
+TODO - Autoconfiguration and configuration generally
 
 # Project
 ## Developement environment and tools
@@ -148,6 +157,7 @@ TODO
 # Sources of information
 * [Spring Boot Reference Guide](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/)
 * [Spring Initializr](https://start.spring.io/)
+* [Baeldung](https://www.baeldung.com/)
 
 
 
