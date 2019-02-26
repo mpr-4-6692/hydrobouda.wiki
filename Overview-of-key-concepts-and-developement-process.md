@@ -119,8 +119,6 @@ Spring Boot starters were built to address exactly this problem. Starter POMs ar
 
 Right now, there is almost 50 existing starters that cover broad range of technologies like database access, logging, embedded application servers etc.
 
-TODO - Autoconfiguration and configuration generally
-
 # Project
 ## Developement environment and tools
 
