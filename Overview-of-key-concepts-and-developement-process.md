@@ -150,6 +150,7 @@ TODO
 * Guestbook feature - backend (Spring MVC)
 * Guestbook feature - frontend (Thymeleaf)
 * Guestbook feature - REST API
+* Guestbook feature - Spring Security
 * Actuator
 * ???
 
@@ -157,6 +158,5 @@ TODO
 * [Spring Boot Reference Guide](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/)
 * [Spring Initializr](https://start.spring.io/)
 * [Baeldung](https://www.baeldung.com/)
-
 
 
