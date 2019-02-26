@@ -50,10 +50,10 @@ Spring Boot is compatible with Apache Maven 3.3 or above. Spring Boot dependenci
 The following example shows a typical pom.xml file:
 
 ```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>com.example</groupId>
 	<artifactId>myproject</artifactId>
@@ -83,7 +83,8 @@ The following example shows a typical pom.xml file:
 			</plugin>
 		</plugins>
 	</build>
-    </project>
+
+</project>
 ```
 ### Gradle
 
