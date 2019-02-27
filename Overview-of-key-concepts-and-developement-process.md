@@ -106,8 +106,8 @@ Input for project generation inludes following information divided into categori
 * Metadata:
   * Naming (group / artifact / name)
   * Description
-  * Packaging
-  * Java version
+  * Packaging (jar / war)
+  * Java version (8 / 11)
 * Dependencies
   * ..a broad selection of Spring Boot starters and other dependencies urther divided into logical groups (Core, Web, SQL, etc.)
 
@@ -120,7 +120,10 @@ Spring Boot starters were built to address exactly this problem. Starter POMs ar
 Right now, there is almost 50 existing starters that cover broad range of technologies like database access, logging, embedded application servers etc.
 
 # Project
-## Developement environment and tools
+
+## TODO - Goals
+
+## Developement environment setup and tools
 
 Respecting system requirements of Spring Boot described above, I prepared my developement environment for the project. Its main components are:
 
@@ -134,6 +137,8 @@ Other tools that I prepared are:
 * SourceTree
 * Postman
 * Visual Studio Code
+
+## TODO - initialization and selection of starters
 
 TODO
 * Spring Boot
