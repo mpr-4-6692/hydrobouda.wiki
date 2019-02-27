@@ -2,6 +2,8 @@ This page is an attempt to provide a brief summary of key concepts related to Sp
 
 # Spring Boot
 
+This part contains a selection of basic information about concepts and usage of Spring Boot.
+
 ## What is it in general?
 
 Spring boot is a module of spring framework which is used to create stand-alone, production-grade Spring based Applications with minimum programmer’s efforts. It is developed on top of core spring framework. The main concept behind spring boot is to avoid lot of boilerplate code and configuration to improve development, unit test etc. That includes XML configuration files, definitions of dependencies, server settings etc.
@@ -119,13 +121,27 @@ Spring Boot starters were built to address exactly this problem. Starter POMs ar
 
 Right now, there is almost 50 existing starters that cover broad range of technologies like database access, logging, embedded application servers etc.
 
-# Project
+# Hydrobouda project
 
-## TODO - Goals
+This section describes important points of developement process of the Hydrobouda project itself.
+
+## Goals
+
+My main goals that I wanted to accomplish were following:
+
+* create a standalone web application based on Spring Boot
+* use common project structure and configuration
+* implement sample CRUD feature
+* compose simple frontend for the feature
+* provide alternative REST access to the CRUD feature
+
+The main feature that i chose to implement is a simple guestbook that allows user to create posts and browse them in a paged manner.
 
 ## Developement environment setup and tools
 
-Respecting system requirements of Spring Boot described above, I prepared my developement environment for the project. Its main components are:
+Respecting system requirements of Spring Boot described above, I prepared my developement environment for the project. 
+
+Its main components are now:
 
 * openjdk-11.0.2
 * Eclipse 2018-12
@@ -138,7 +154,73 @@ Other tools that I prepared are:
 * Postman
 * Visual Studio Code
 
-## TODO - initialization and selection of starters
+## TODO - Initialization of project and selection of starters
+
+Project was intialized through * [Spring Initializr](https://start.spring.io/). 
+
+Java version and build system was specified (I chose Maven), basic project metadata were entered and the initial selection of starters was made.
+
+In that stage, the pom.xml looked like this:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>cz.martinprucha</groupId>
+	<artifactId>hydrobouda</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>jar</packaging>
+
+	<name>hydrobouda</name>
+	<description>Demo project for Spring Boot</description>
+
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>2.0.4.RELEASE</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<java.version>1.8</java.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+
+
+</project>
+```
+As it can be seen from the contents of pom.xml above the initial selection of Spring Boot starters was following:
+
+* spring-boot-starter-parent - Special starter, commonly used as a parent project that provides useful default dependencies and configuration related to developement of Spring Boot application
+* spring-boot-starter-web - Starter for building web, including RESTful, applications using Spring MVC. Uses Tomcat as the default embedded container
+* spring-boot-starter-test - Starter for testing Spring Boot applications with libraries including JUnit, Hamcrest and Mockito
+
+It can be mentioned here that the definition of spring-boot-maven-plugin in build section was added automatically an provides a useful set of Spring Boot related Maven goals.
 
 TODO
 * Spring Boot
@@ -163,5 +245,7 @@ TODO
 * [Spring Boot Reference Guide](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/)
 * [Spring Initializr](https://start.spring.io/)
 * [Baeldung](https://www.baeldung.com/)
+* [Spring Framework API](https://docs.spring.io/spring-framework/docs/current/javadoc-api/)
+* [Spring Boot API](https://docs.spring.io/spring-boot/docs/current/api/overview-summary.html)
 
 
