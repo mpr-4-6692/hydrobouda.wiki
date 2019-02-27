@@ -156,7 +156,7 @@ Other tools that I prepared are:
 
 ## TODO - Initialization of project and selection of starters
 
-Project was intialized through * [Spring Initializr](https://start.spring.io/). 
+Project was intialized through [Spring Initializr](https://start.spring.io/). 
 
 Java version and build system was specified (I chose Maven), basic project metadata were entered and the initial selection of starters was made.
 
