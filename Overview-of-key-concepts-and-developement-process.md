@@ -234,7 +234,7 @@ It complies to the common structture of a simple maven project, therefore its ma
 * Resolved JRE dependency
 * Resolved Maven dependencies
 
-## TODO - Configuration
+## TODO - Configuration (automatic + properties)
 
 As one of its benefits Spring Boot provides automatic configuration. 
 
