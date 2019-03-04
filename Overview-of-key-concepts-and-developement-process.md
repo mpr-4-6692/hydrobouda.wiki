@@ -222,6 +222,18 @@ As it can be seen from the contents of pom.xml above the initial selection of Sp
 
 It can be mentioned here that the definition of spring-boot-maven-plugin in build section was added automatically an provides a useful set of Spring Boot related Maven goals.
 
+The file structure of generated project, whn imported to Eclipse, looks like this:
+
+![Initial project structure](images/initial_project_structure.png)
+
+It complies to the common structture of a simple maven project, therefore its main parts are:
+
+* src/main/java
+* src/main/resources
+* src/test/java
+* Resolved JRE dependency
+* Resolved Maven dependencies
+
 TODO
 * Spring Boot
 * Developement environment, system reqirements, setup and tools
