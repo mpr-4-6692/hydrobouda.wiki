@@ -242,7 +242,7 @@ What does it mean? When certain conditions are met, some appropriate steps are t
 
 I am going to provide an example. When the project was initialized the dependency on spring-boot-starter-web was defined. This starter includes the dependency on spring-boot-starter-json which in turn includes direct dependencies on JSON-related libraries (com.fasterxml.jackson.*). Presence of certain resources from these libraries on the classpath triggers autocofiguration whose implementation can be located in spring-boot-autoconfigure library, inside the package _org.springframework.boot.autoconfigure.jackson_.
 
-
+![Jackson autoconfiguration](images/jackson_autoconfiguration.PNG)
 
 TODO
 * Spring Boot
