@@ -224,7 +224,7 @@ It can be mentioned here that the definition of spring-boot-maven-plugin in buil
 
 The file structure of generated project, whn imported to Eclipse, looks like this:
 
-![Initial project structure](images/initial_project_structure.png)
+![Initial project structure](images/initial_project_structure.PNG)
 
 It complies to the common structture of a simple maven project, therefore its main parts are:
 
