@@ -154,7 +154,7 @@ Other tools that I prepared are:
 * Postman
 * Visual Studio Code
 
-## TODO - Initialization of project and selection of starters
+## Initialization of project and selection of starters
 
 Project was intialized through [Spring Initializr](https://start.spring.io/). 
 
@@ -222,7 +222,7 @@ As it can be seen from the contents of pom.xml above the initial selection of Sp
 
 It can be mentioned here that the definition of spring-boot-maven-plugin in build section was added automatically an provides a useful set of Spring Boot related Maven goals.
 
-The file structure of generated project, whn imported to Eclipse, looks like this:
+The file structure of generated project, when imported to Eclipse, looks like this:
 
 ![Initial project structure](images/initial_project_structure.PNG)
 
@@ -233,6 +233,16 @@ It complies to the common structture of a simple maven project, therefore its ma
 * src/test/java
 * Resolved JRE dependency
 * Resolved Maven dependencies
+
+## TODO - Configuration
+
+As one of its benefits Spring Boot provides automatic configuration. 
+
+What does it mean? When certain conditions are met, some appropriate steps are taken as a reaction. These steps include initialization of certain beans and definition of default values for certain properties.
+
+I am going to provide an example. When the project was initialized the dependency on spring-boot-starter-web was defined. This starter includes the dependency on spring-boot-starter-json which in turn includes direct dependencies on JSON-related libraries (com.fasterxml.jackson.*). Presence of certain resources from these libraries on the classpath triggers autocofiguration whose implementation can be located in spring-boot-autoconfigure library, inside the package _org.springframework.boot.autoconfigure.jackson_.
+
+
 
 TODO
 * Spring Boot
