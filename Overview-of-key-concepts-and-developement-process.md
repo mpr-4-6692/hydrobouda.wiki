@@ -234,15 +234,33 @@ It complies to the common structture of a simple maven project, therefore its ma
 * Resolved JRE dependency
 * Resolved Maven dependencies
 
-## TODO - Configuration (automatic + properties)
+## Automatic Configuration
 
 As one of its benefits Spring Boot provides automatic configuration. 
 
 What does it mean? When certain conditions are met, some appropriate steps are taken as a reaction. These steps include initialization of certain beans and definition of default values for certain properties.
 
-I am going to provide an example. When the project was initialized the dependency on spring-boot-starter-web was defined. This starter includes the dependency on spring-boot-starter-json which in turn includes direct dependencies on JSON-related libraries (com.fasterxml.jackson.*). Presence of certain resources from these libraries on the classpath triggers autocofiguration whose implementation can be located in spring-boot-autoconfigure library, inside the package _org.springframework.boot.autoconfigure.jackson_.
+I am going to provide an example. When the project was initialized the dependency on spring-boot-starter-web was defined. This starter includes the dependency on spring-boot-starter-json which in turn includes direct dependencies on JSON-related libraries (com.fasterxml.jackson.*). Presence of certain resources from these libraries on the classpath triggers autocofiguration whose implementation - JacksonAutoconfiguration class - can be located in spring-boot-autoconfigure library, inside the package _org.springframework.boot.autoconfigure.jackson_. As one of results ObjectMapper bean is configured.
 
 ![Jackson autoconfiguration](images/jackson_autoconfiguration.PNG)
+
+Existing automatic Java configuration can be overriden at any time by implementing custom configuration classes providing needed beans.
+
+## Externalized configuration
+
+Spring Boot allows to externalize configuration into properties files. Following means of externalizing can be used:
+* properties files 
+* YAML files 
+* environment variables 
+* command-line arguments
+
+Property values can be injected directly into beans by using the @Value annotation, accessed through Spring’s Environment abstraction, or be bound to structured objects through @ConfigurationProperties.
+
+Spring Boot uses a specific PropertySource order that is designed to allow sensible overriding of values. Its description is present in [here](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#boot-features-external-config).
+
+It is also worth mentioning that there is a huge number of existing application properties with their default values that can be read or overriden. Their list is present in [here](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#common-application-properties).
+
+TODO - description of hydrobouda profile-specific configuration files
 
 TODO
 * Spring Boot
