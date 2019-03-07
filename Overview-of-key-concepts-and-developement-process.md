@@ -260,7 +260,13 @@ Spring Boot uses a specific PropertySource order that is designed to allow sensi
 
 It is also worth mentioning that there is a huge number of existing application properties with their default values that can be read or overriden. Their list is present in [here](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#common-application-properties).
 
-TODO - description of hydrobouda profile-specific configuration files
+Default application property file name is application.properties and there are several locations on classpath where it can be placed for it to be applied. In case of this project it is the src/main/resources folder.
+
+I also decided to try out the profile-specicific property files approach. In addition to application.property file, profile-specific properties can also be defined by using the following naming convention: application-{profile}.properties. The Environment has a set of default profiles (by default, [default]) that are used if no active profiles are set. In other words, if no profiles are explicitly activated, then properties from application-default.properties are loaded.
+
+Profile-specific properties are loaded from the same locations as standard application.properties, with profile-specific files always overriding the non-specific ones, whether or not the profile-specific files are inside or outside the packaged jar.
+
+As a result, in the project there are currently present three porperty files int src/main/resources. The default one, whose purpose is to include common profile-independent configuration items, and two more for dev and prod profile-specific confiuration items like datasource configuration, logging configuration, etc.
 
 TODO
 * Spring Boot
