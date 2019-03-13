@@ -274,6 +274,27 @@ As a result, in the project there are currently present three porperty files int
 
 The spring.profiles.active property present in default application.properties file is used to specify which profiles are active. Another way could be the definition of command line argument --spring.profiles.active on application startup.
 
+## Logging
+
+As the logging framework for this project I decided to choose log4j2. It is advertised as modern logging framework with many benefits over its predecessors - classic log4j and logback described in more detail [here](https://stackify.com/compare-java-logging-frameworks/):
+
+* supportfor SLF4J
+* automatic reload of logging configuration
+* support for advanced filtering
+* lazy evaluation of log statements based on lambda expressions
+* asynchronous loggers for low-latency systems
+* garbage-free mode to avoid any latency caused by garbage collector operations
+
+To use log4j2 in spring boot project it is possible to use its starter which gathers all required dependencies:
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-log4j2</artifactId>
+</dependency>
+```
+
+
 TODO
 * Spring Boot - OK
 * Developement environment, system reqirements, setup and tools - OK
@@ -299,5 +320,7 @@ TODO
 * [Baeldung](https://www.baeldung.com/)
 * [Spring Framework API](https://docs.spring.io/spring-framework/docs/current/javadoc-api/)
 * [Spring Boot API](https://docs.spring.io/spring-boot/docs/current/api/overview-summary.html)
+* [Java logging frameworks comparison](https://stackify.com/compare-java-logging-frameworks/)
+* [How to use log4j2 with Spring Boot](https://www.callicoder.com/spring-boot-log4j-2-example/)
 
 
