@@ -275,22 +275,22 @@ As a result, in the project there are currently present three porperty files int
 The spring.profiles.active property present in default application.properties file is used to specify which profiles are active. Another way could be the definition of command line argument --spring.profiles.active on application startup.
 
 TODO
-* Spring Boot
-* Developement environment, system reqirements, setup and tools
-* Project initialization + starters
-* Project structure
-* Dependencies
-* Configuration + autoconfiguration
-* Profiles
-* Logging (log4j2)
-* Database (H2)
-* Guestbook feature - overview
-* Guestbook feature - data (Spring Data)
-* Guestbook feature - backend (Spring MVC)
-* Guestbook feature - frontend (Thymeleaf)
-* Guestbook feature - REST API
-* Guestbook feature - Spring Security
-* Actuator
+* Spring Boot - OK
+* Developement environment, system reqirements, setup and tools - OK
+* Project initialization + starters - OK
+* Project structure - OK
+* Dependencies - TODO - add used dependencies to appropriate sections
+* Configuration + autoconfiguration - OK
+* Profiles - OK
+* Logging (log4j2) - TODO
+* Database (H2) - TODO
+* Guestbook feature - overview - TODO
+* Guestbook feature - data (Spring Data) - TODO
+* Guestbook feature - backend (Spring MVC) - TODO
+* Guestbook feature - frontend (Thymeleaf) - TODO
+* Guestbook feature - REST API - TODO
+* Guestbook feature - Spring Security - TODO
+* Actuator - TODO
 * ???
 
 # Sources of information
