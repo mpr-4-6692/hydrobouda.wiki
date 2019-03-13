@@ -276,7 +276,7 @@ The spring.profiles.active property present in default application.properties fi
 
 ## Logging
 
-As the logging framework for this project I decided to choose log4j2. It is advertised as modern logging framework with many benefits over its predecessors - classic log4j and logback described in more detail [here](https://stackify.com/compare-java-logging-frameworks/):
+As the logging framework for this project I decided to choose Log4j2. It is advertised as modern logging framework with many benefits over its predecessors - classic Log4j and Logback described in more detail [here](https://stackify.com/compare-java-logging-frameworks/):
 
 * supportfor SLF4J
 * automatic reload of logging configuration
@@ -285,7 +285,7 @@ As the logging framework for this project I decided to choose log4j2. It is adve
 * asynchronous loggers for low-latency systems
 * garbage-free mode to avoid any latency caused by garbage collector operations
 
-To use log4j2 in spring boot project it is possible to use its starter which gathers all required dependencies:
+To use Log4j2 in spring boot project, the simplest option is to add its starter into project dependencies:
 
 ```xml
 <dependency>
@@ -293,7 +293,69 @@ To use log4j2 in spring boot project it is possible to use its starter which gat
     <artifactId>spring-boot-starter-log4j2</artifactId>
 </dependency>
 ```
+After that one more change in pom.xml has to be done. Default Spring Boot logging has to be excluded. It can be done like this:
 
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter</artifactId>
+	<exclusions>
+	    <exclusion>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-logging</artifactId>
+	    </exclusion>
+        </exclusions>
+</dependency>
+```
+Now Log4j2 is ready to be configured and used in Java code. Configuration can be done through configuration file or programmatic approach. I decided to use configuration file in XML format, but it can be mentioned that JSON, YAML or properties file can be also used. 
+
+Following code is the content of log4j-dev.xml for dev profile that was added to src/main/resources folder:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- log4j2 configuration for Hydrobouda project -->
+<Configuration status="WARN" strict="true" name="hydrobouda">
+	<!-- properties -->
+	<Properties>
+		<Property name="filename">target/logs/hydrobouda_dev.log</Property>
+		<Property name="filePattern">target/logs/hydrobouda_dev.%d{dd-MM-yyyy_HH}.log.gz</Property>
+		<Property name="pattern">%d{dd-MM-yyyy HH:mm:ss,SSS} [%p] %C{1.} [%t] %m%n</Property>
+	</Properties>
+
+	<!-- appenders -->
+	<Appenders>
+		<!-- console appender -->
+		<Console name="STDOUT" target="SYSTEM_OUT" ignoreExceptions="false">
+			<Layout type="PatternLayout" pattern="${pattern}" />
+		</Console>
+		
+		<!-- rolling file appender -->
+		<RollingFile name="RollingFile"
+  			fileName="${filename}"
+  			filePattern="${filePattern}"
+  			ignoreExceptions="false">
+    		<TimeBasedTriggeringPolicy />
+    		<Layout type="PatternLayout" pattern="${pattern}" />
+		</RollingFile>
+	</Appenders>
+
+	<!-- loggers -->
+	<Loggers>
+		<!-- root logger -->
+		<Root level="debug">
+			<AppenderRef ref="STDOUT" />
+			<AppenderRef ref="RollingFile" />
+		</Root>
+	</Loggers>
+
+</Configuration>
+```
+As the last step for Log4j2 configuration to be applied it has to be referenced in Spring Boot configration file so I added following property to the application-dev.properties file:
+
+```properties
+logging.config=classpath:log4j2-dev.xml
+```
 
 TODO
 * Spring Boot - OK
@@ -303,7 +365,7 @@ TODO
 * Dependencies - TODO - add used dependencies to appropriate sections
 * Configuration + autoconfiguration - OK
 * Profiles - OK
-* Logging (log4j2) - TODO
+* Logging (Log4j2) - TODO
 * Database (H2) - TODO
 * Guestbook feature - overview - TODO
 * Guestbook feature - data (Spring Data) - TODO
@@ -312,6 +374,7 @@ TODO
 * Guestbook feature - REST API - TODO
 * Guestbook feature - Spring Security - TODO
 * Actuator - TODO
+* Further Experiments - TODO
 * ???
 
 # Sources of information
@@ -321,6 +384,6 @@ TODO
 * [Spring Framework API](https://docs.spring.io/spring-framework/docs/current/javadoc-api/)
 * [Spring Boot API](https://docs.spring.io/spring-boot/docs/current/api/overview-summary.html)
 * [Java logging frameworks comparison](https://stackify.com/compare-java-logging-frameworks/)
-* [How to use log4j2 with Spring Boot](https://www.callicoder.com/spring-boot-log4j-2-example/)
+* [How to use Log4j2 with Spring Boot](https://www.callicoder.com/spring-boot-log4j-2-example/)
 
 
