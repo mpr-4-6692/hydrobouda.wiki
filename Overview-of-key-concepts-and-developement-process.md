@@ -356,8 +356,38 @@ As the last step for Log4j2 configuration to be applied it has to be referenced 
 ```properties
 logging.config=classpath:log4j2-dev.xml
 ```
+And at this moment everything is prepared for logger instances to be created and used.
 
-TODO
+## Database (H2)
+
+For the storage of data in dev profile I decided to use H2 database, which is mentioned in many materials that I read, in its in-memory mode. It means that the database is created when application starts and is destroyed when application terminates. Main benefits of this approach is the absence of complicated project or infrastructure setup, almost no configuration or no need to perform maintainance. It is therefore suitable for developement, testing and other experiments.
+
+H2 database can be included into the project as a simple dependency:
+
+```xml
+<dependency>
+    <groupId>com.h2database</groupId>
+    <artifactId>h2</artifactId>
+</dependency>
+```
+For H2 to be used in dev profile, the following item, specifying database connection string was added to application-dev.properties:
+
+```properties
+spring.datasource.url=jdbc:h2:mem:hydrobouda
+```
+
+H2 is now ready to be used. There are also two more nice features of H2 that I decided to use. 
+
+The first one is the possibility to populate database on application startup. If there is an SQL file on classpath, by default named data.sql, the SQL commands inside are executed. I placed the data.sql file into src/main.resources folder.
+
+The second one is the presence of web interface called H2 Console that enables to browse current contents of the database and retrieve other useful information about it. H2 Console can be be enabled like this:
+
+```properties
+spring.h2.console.enabled=true
+```
+
+If enabled then it is by default available on URL http://localhost:8080/h2-console.
+ 
 * Spring Boot - OK
 * Developement environment, system reqirements, setup and tools - OK
 * Project initialization + starters - OK
@@ -365,7 +395,7 @@ TODO
 * Dependencies - TODO - add used dependencies to appropriate sections
 * Configuration + autoconfiguration - OK
 * Profiles - OK
-* Logging (Log4j2) - TODO
+* Logging (Log4j2) - OK
 * Database (H2) - TODO
 * Guestbook feature - overview - TODO
 * Guestbook feature - data (Spring Data) - TODO
@@ -385,5 +415,6 @@ TODO
 * [Spring Boot API](https://docs.spring.io/spring-boot/docs/current/api/overview-summary.html)
 * [Java logging frameworks comparison](https://stackify.com/compare-java-logging-frameworks/)
 * [How to use Log4j2 with Spring Boot](https://www.callicoder.com/spring-boot-log4j-2-example/)
+* [H2 Database Engine](http://www.h2database.com/html/main.html)
 
 
