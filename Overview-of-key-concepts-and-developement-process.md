@@ -408,9 +408,10 @@ To include Thymeleaf into the project I used its starter project that provides n
     <artifactId>spring-boot-starter-thymeleaf</artifactId>
 </dependency>
 ```
+Common location where where to place Thymeleaf-related resources is src/main/resources folder. Following folder layout for the is present in project:
 
-* Spring Boot - OK
-* Developement environment, system reqirements, setup and tools - OK
+
+
 * Project initialization + starters - OK
 * Project structure - OK
 * Dependencies - TODO - add used dependencies to appropriate sections
