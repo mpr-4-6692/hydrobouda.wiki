@@ -388,6 +388,27 @@ spring.h2.console.enabled=true
 
 If enabled then it is by default available on URL http://localhost:8080/h2-console.
  
+## GUI (Thymeleaf) - TODO
+
+There are many ways how to realize GUI and I tried to choose the simple and efficient one, which I think is Thymeleaf. Reference documentation present in [here](https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html#what-is-thymeleaf) gives following explanation of what Thymeleaf is:
+
+_Thymeleaf is a modern server-side Java template engine for both web and standalone environments, capable of processing HTML, XML, JavaScript, CSS and even plain text._
+
+_The main goal of Thymeleaf is to provide an elegant and highly-maintainable way of creating templates. To achieve this, it builds on the concept of Natural Templates to inject its logic into template files in a way that doesn’t affect the template from being used as a design prototype. This improves communication of design and bridges the gap between design and development teams._
+
+_Thymeleaf has also been designed from the beginning with Web Standards in mind – especially HTML5 – allowing you to create fully validating templates if that is a need for you._
+
+I understand Thymeleaf as some kind of alternative to JSP. In practice it means that a set of HTML templates can be created that serve for gathering of input data for controllers, processing their outputs and other sources of information. This can be done with the usage of Thymeleaf's custom HTML attributes and expression language.
+
+To include Thymeleaf into the project I used its starter project that provides needed dependencies and also triggers autoconfiguration:
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-thymeleaf</artifactId>
+</dependency>
+```
+
 * Spring Boot - OK
 * Developement environment, system reqirements, setup and tools - OK
 * Project initialization + starters - OK
@@ -396,7 +417,10 @@ If enabled then it is by default available on URL http://localhost:8080/h2-conso
 * Configuration + autoconfiguration - OK
 * Profiles - OK
 * Logging (Log4j2) - OK
-* Database (H2) - TODO
+* Database (H2) - OK
+* GUI (Thymeleaf) - TODO
+* Build and execution of applicaton - TODO
+* Spring Devtools - TODO
 * Guestbook feature - overview - TODO
 * Guestbook feature - data (Spring Data) - TODO
 * Guestbook feature - backend (Spring MVC) - TODO
@@ -416,5 +440,6 @@ If enabled then it is by default available on URL http://localhost:8080/h2-conso
 * [Java logging frameworks comparison](https://stackify.com/compare-java-logging-frameworks/)
 * [How to use Log4j2 with Spring Boot](https://www.callicoder.com/spring-boot-log4j-2-example/)
 * [H2 Database Engine](http://www.h2database.com/html/main.html)
+* [Using Thymeleaf](https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html#what-is-thymeleaf)
 
 
