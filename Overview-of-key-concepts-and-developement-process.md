@@ -400,7 +400,7 @@ _Thymeleaf has also been designed from the beginning with Web Standards in mind 
 
 I understand Thymeleaf as some kind of alternative to JSP. In practice it means that a set of HTML templates can be created that serve for gathering of input data for controllers, processing their outputs and other sources of information. This can be done with the usage of Thymeleaf's custom HTML attributes and expression language.
 
-To include Thymeleaf into the project I used its starter project that provides needed dependencies and also triggers autoconfiguration:
+To include Thymeleaf into the project I used its starter project that provides needed dependencies:
 
 ```xml
 <dependency>
@@ -411,6 +411,40 @@ To include Thymeleaf into the project I used its starter project that provides n
 Common location where where to place Thymeleaf-related resources - templates, fragments and static content is src/main/resources folder. Following folder layout for the is present in project for them:
 
 ![Thymeleaf-related resources folder layout](images/thymeleaf_resources.PNG)
+
+## Build and execution
+
+This project uses Maven as the build tool so build can be done through its appropriate commands. Most often I use these ones:
+
+* **mvn clean compile** to compile the source code
+* **mvn clean package** to build the project, run the tests and create output archive
+* **mvn spring-boot:run** to build the project and run it afterwards
+
+The last one item mentioned in previous list originates from spring-boot-maven-plugin defined in pom.xml. Application has to have an entry point. In case of Spring Boot it is a Java class, typically present int project's top-level package, anotated with @SpringBootApplication annotation and with main method that calls SpringBootApplication.run method inside. That's all and it can look like this:
+
+```java
+package cz.mpr.hydrobouda;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+
+@SpringBootApplication
+public class HydroboudaApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(HydroboudaApplication.class, args);
+	}
+}
+```
+Worth mentioning is that the @SprinbBootApplication is a special one that does more things at once. It indicates a configuration class that declares one or more @Bean methods and also triggers auto-configuration and component scanning. It is a convenience annotation that is equivalent to declaring @Configuration, @EnableAutoConfiguration and @ComponentScan.
+
+When Spring Boot application is sucessfuly built and run, by default it is available on http://localhost:8080/. Main application url can be of course modified through properties like I did in application.properties file:
+
+```properties
+server.servlet.context-path=/hydrobouda
+```
+
 
 
 * Project initialization + starters - OK
