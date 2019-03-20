@@ -388,7 +388,7 @@ spring.h2.console.enabled=true
 
 If enabled then it is by default available on URL http://localhost:8080/h2-console.
  
-## GUI (Thymeleaf) - TODO
+## GUI (Thymeleaf)
 
 There are many ways how to realize GUI and I tried to choose the simple and efficient one, which I think is Thymeleaf. Reference documentation present in [here](https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html#what-is-thymeleaf) gives following explanation of what Thymeleaf is:
 
