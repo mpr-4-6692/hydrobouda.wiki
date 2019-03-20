@@ -420,14 +420,13 @@ This project uses Maven as the build tool so build can be done through its appro
 * **mvn clean package** to build the project, run the tests and create output archive
 * **mvn spring-boot:run** to build the project and run it afterwards
 
-The last one item mentioned in previous list originates from spring-boot-maven-plugin defined in pom.xml. Application has to have an entry point. In case of Spring Boot it is a Java class, typically present int project's top-level package, anotated with @SpringBootApplication annotation and with main method that calls SpringBootApplication.run method inside. That's all and it can look like this:
+The last one item mentioned in previous list originates from spring-boot-maven-plugin defined in pom.xml. Application has to have an entry point. In case of Spring Boot it is a Java class, typically present int project's top-level package, anotated with @SpringBootApplication annotation and with main method that calls SpringBootApplication.run method inside. That's all what is needed and it can look like this:
 
 ```java
 package cz.mpr.hydrobouda;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
 
 @SpringBootApplication
 public class HydroboudaApplication {
@@ -444,8 +443,7 @@ When Spring Boot application is sucessfuly built and run, by default it is avail
 ```properties
 server.servlet.context-path=/hydrobouda
 ```
-
-
+With this change applied the application is available on http://localhost:8080/hydrobouda when run.
 
 * Project initialization + starters - OK
 * Project structure - OK
@@ -454,8 +452,8 @@ server.servlet.context-path=/hydrobouda
 * Profiles - OK
 * Logging (Log4j2) - OK
 * Database (H2) - OK
-* GUI (Thymeleaf) - TODO
-* Build and execution of applicaton - TODO
+* GUI (Thymeleaf) - OK
+* Build and execution of applicaton - OK
 * Spring Devtools - TODO
 * Guestbook feature - overview - TODO
 * Guestbook feature - data (Spring Data) - TODO
