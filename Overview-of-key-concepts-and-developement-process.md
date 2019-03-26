@@ -445,6 +445,39 @@ server.servlet.context-path=/hydrobouda
 ```
 With this change applied the application is available on http://localhost:8080/hydrobouda when run.
 
+## Devtools
+
+Spring Boot Devtools is a module that provides certain "quality-of-life" improvements and enhancements to developement experience, when included to the project. Its dependency definition looks like this:
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-devtools</artifactId>
+</dependency>
+```
+Rest of this section provides a brief overview of what this modul has to offer.
+
+### Property defaults
+
+Spring-boot does a lot of auto-configurations, including enabling caching by default to improve performance. 
+
+One such example, related to this project is, caching of templates used by template engines, in this case Thymeleaf. But during development, it’s more important to see the changes as quickly as possible.
+
+The default behavior of caching can be disabled for Thymeleaf using the property _spring.thymeleaf.cache=false_ in the application.properties file. There is no need to to do this manually, introducing this spring-boot-devtools does this automatically.
+
+### Automatic restart
+
+In a typical application development environment, when a developer would make some changes, then a new build of the project its deploy and start are also needed for new changes to take effect.
+
+Using spring-boot-devtools module, this process is also automated. Whenever files change in the classpath, application is restarted.
+
+### Live reload
+
+
+
+### Global settings
+### Remote debug
+
 * Project initialization + starters - OK
 * Project structure - OK
 * Dependencies - TODO - add used dependencies to appropriate sections
@@ -475,5 +508,6 @@ With this change applied the application is available on http://localhost:8080/h
 * [How to use Log4j2 with Spring Boot](https://www.callicoder.com/spring-boot-log4j-2-example/)
 * [H2 Database Engine](http://www.h2database.com/html/main.html)
 * [Using Thymeleaf](https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html#what-is-thymeleaf)
+* [Overview of Spring Boot Devtools](https://www.baeldung.com/spring-boot-devtools)
 
 
