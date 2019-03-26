@@ -479,10 +479,17 @@ For this to happen in the browser it is needed to install the LiveReload plugin.
 
 ### Global settings
 
+spring-boot-devtools provides a way to configure global settings that are not coupled with any application. This file is named as .spring-boot-devtools.properties and it located at $HOME. In other words it means that properties present in mentioned file are going to apply to all the Spring Boot applications running on the machine taht use devtools module.
 
+### Remote applications
 
-### Remote debug
+#### Remote Debugging via HTTP (Remote Debug Tunnel)
 
+spring-boot-devtools provides out of the box remote debugging capabilities via HTTP. To use this feature it is required that spring-boot-devtools module is packaged as part of the application itself. This can be achieved by disabling excludeDevtools in spring-boot-maven-plugin configuration in pom.xml and also properly configuring application arguments for its startup. The details on this process are described in [here](https://docs.spring.io/spring-boot/docs/current/reference/html/using-boot-devtools.html#using-boot-devtools-remote). 
+
+Another useful feture is remote update. The remote client monitors the application classpath for changes in the same way as the local restart. Any updated resource is pushed to the remote application and (if required) triggers a restart. Generally, remote updates and restarts are much quicker than a full rebuild and deploy cycle.
+
+* Table of contents - TODO
 * Project initialization + starters - OK
 * Project structure - OK
 * Dependencies - TODO - add used dependencies to appropriate sections
@@ -513,6 +520,5 @@ For this to happen in the browser it is needed to install the LiveReload plugin.
 * [How to use Log4j2 with Spring Boot](https://www.callicoder.com/spring-boot-log4j-2-example/)
 * [H2 Database Engine](http://www.h2database.com/html/main.html)
 * [Using Thymeleaf](https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html#what-is-thymeleaf)
-* [Overview of Spring Boot Devtools](https://www.baeldung.com/spring-boot-devtools)
 
 
