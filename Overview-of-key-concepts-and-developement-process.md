@@ -473,9 +473,14 @@ Using spring-boot-devtools module, this process is also automated. Whenever file
 
 ### Live reload
 
+spring-boot-devtools module includes an embedded LiveReload server that is used to trigger a browser refresh when a resource is changed.
 
+For this to happen in the browser it is needed to install the LiveReload plugin. One such implementation is [Remote Live Reload](https://chrome.google.com/webstore/detail/remotelivereload/jlppknnillhjgiengoigajegdpieppei?hl=en-GB) for Chrome.
 
 ### Global settings
+
+
+
 ### Remote debug
 
 * Project initialization + starters - OK
