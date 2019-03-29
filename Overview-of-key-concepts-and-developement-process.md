@@ -489,6 +489,25 @@ spring-boot-devtools provides out of the box remote debugging capabilities via H
 
 Another useful feture is remote update. The remote client monitors the application classpath for changes in the same way as the local restart. Any updated resource is pushed to the remote application and (if required) triggers a restart. Generally, remote updates and restarts are much quicker than a full rebuild and deploy cycle.
 
+## Guestbook feature
+
+In this section I am going to describe the main experimental feature that I tried to develop along with the most important steps of that process.
+
+### Overview
+
+The main feature that I selected is a simple guestbook, which is suitable CRUD functionality to experiment with. I defined following goals for myself:
+
+- use Spring MVC
+- define database table structure
+- implement data access layer - classes that directly access database and perform queries
+- implement service layer - classes call data access functionality, process results or perform their own logic
+- implement controller layer - classes called from GUI delegate calls down to service layer
+- implement view layer - simple GUI using Thymeleaf 
+- implement REST API to acces guestbook messages
+
+### Data
+### 
+
 * Table of contents - TODO
 * Project initialization + starters - OK
 * Project structure - OK
@@ -499,7 +518,7 @@ Another useful feture is remote update. The remote client monitors the applicati
 * Database (H2) - OK
 * GUI (Thymeleaf) - OK
 * Build and execution of applicaton - OK
-* Spring Devtools - TODO
+* Spring Devtools - OK
 * Guestbook feature - overview - TODO
 * Guestbook feature - data (Spring Data) - TODO
 * Guestbook feature - backend (Spring MVC) - TODO
