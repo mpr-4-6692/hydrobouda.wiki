@@ -517,7 +517,7 @@ Regarding data layer following tasks had to be solved:
 6. select a way to represent tables in Java code
 7. select a way to access data in database from Java Code 
 
-The first item has already been solved. I choose to use H2 database engine in its in-memory mode developement and I also described its benefits and configuration above.
+The first and the fourth item has already been solved. I choose to use H2 database engine in its in-memory mode developement and I also described its benefits and configuration above.
 
 For the second one - Hibernate is the ORM of choice. It is quite popular - It was mentioned and used in many tutorials that I wen through. And I also have some experience with using it from before. It means that the fifth and the sixth point also have solution - database tables are going to be defined and represented as Hibernate classes in Java code.
 
@@ -542,7 +542,72 @@ Official introduction present [here](https://spring.io/projects/spring-data-jpa)
 _Spring Data JPA aims to significantly improve the implementation of data access layers by reducing the effort to the amount that’s actually needed. As a developer you write your repository interfaces, including custom finder methods, and Spring will provide the implementation automatically._
 
 The benefits described above are the reason why I chose Spring Data as a solution for seventh item - database is going to be accessed from Java code through Spring data.
- 
+
+As a result, data definition and data access logic, providing all the CRUD functionality that is needed for the guestbook can look like this:
+
+As a first one comes the entity class for guestbook message:
+
+```java
+package cz.mpr.hydrobouda.jpa.model;
+
+import java.util.Date;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+
+/**
+ * Representation of a single guestbook message.
+ * 
+ * @author MPR
+ * @version 1.0
+ *
+ */
+@Entity
+public class GuestbookMessage {
+	@Id
+	@GeneratedValue
+	private Long id;
+	private Date creationDate;
+	private String author;
+	
+	@Column(length=2000)
+	private String text;
+
+        // getters & setters
+        // hashcode & equals
+}
+```
+And after it the repository class itself:
+
+```java
+package cz.mpr.hydrobouda.jpa.repository;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import cz.mpr.hydrobouda.jpa.model.GuestbookMessage;
+
+/**
+ * Spring Data GuestbookMessage repository interface.
+ * 
+ * @author MPR
+ * @version 1.0
+ *
+ */
+@Repository
+public interface GuestbookMessageRepository extends JpaRepository<GuestbookMessage, Long>{
+	/**
+	 * @param pageable
+	 * @return a page with guestbook messages sorted by creation date in descending order
+	 */
+	public Page<GuestbookMessage> findAllByOrderByCreationDateDesc(Pageable pageable);
+}
+```
+
 * Table of contents - TODO
 * Project initialization + starters - OK
 * Project structure - OK
