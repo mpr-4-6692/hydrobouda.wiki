@@ -506,7 +506,34 @@ The main feature that I selected is a simple guestbook, which is suitable CRUD f
 - implement REST API to acces guestbook messages
 
 ### Data
-### 
+
+Regarding data layer following tasks had to be solved:
+
+1. select database engine to use for developmement
+2. select ORM to be used
+3. define dependencies covering of chosen tools
+4. provide related appplication configuration
+5. define database table structure
+6. select a way to represent tables in Java code
+7. select a way to access data in database from Java Code 
+
+The first item has already been solved. I choose to use H2 database engine in its in-memory mode developement and I also described its benefits and configuration above.
+
+For the second one - Hibernate is the ORM of choice. It is quite popular, It was used in many tutorials and I also have some experience with using it from before.
+
+Therefore as a solution for third item i added following dependencies to pom.xml:
+
+```xml
+                <dependency>
+		    <groupId>com.h2database</groupId>
+		    <artifactId>h2</artifactId>
+		</dependency>
+
+		<dependency>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+```
 
 * Table of contents - TODO
 * Project initialization + starters - OK
@@ -519,7 +546,7 @@ The main feature that I selected is a simple guestbook, which is suitable CRUD f
 * GUI (Thymeleaf) - OK
 * Build and execution of applicaton - OK
 * Spring Devtools - OK
-* Guestbook feature - overview - TODO
+* Guestbook feature - overview - OK
 * Guestbook feature - data (Spring Data) - TODO
 * Guestbook feature - backend (Spring MVC) - TODO
 * Guestbook feature - frontend (Thymeleaf) - TODO
