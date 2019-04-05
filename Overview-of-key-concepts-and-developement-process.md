@@ -621,7 +621,7 @@ All the details on how to use Spring Data, write repository interfaces can be fo
 * Build and execution of applicaton - OK
 * Spring Devtools - OK
 * Guestbook feature - overview - OK
-* Guestbook feature - data (Spring Data) - TODO
+* Guestbook feature - data (Spring Data) - OK
 * Guestbook feature - backend (Spring MVC) - TODO
 * Guestbook feature - frontend (Thymeleaf) - TODO
 * Guestbook feature - REST API - TODO
