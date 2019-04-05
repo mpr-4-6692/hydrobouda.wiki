@@ -519,22 +519,30 @@ Regarding data layer following tasks had to be solved:
 
 The first item has already been solved. I choose to use H2 database engine in its in-memory mode developement and I also described its benefits and configuration above.
 
-For the second one - Hibernate is the ORM of choice. It is quite popular, It was used in many tutorials and I also have some experience with using it from before.
+For the second one - Hibernate is the ORM of choice. It is quite popular - It was mentioned and used in many tutorials that I wen through. And I also have some experience with using it from before. It means that the fifth and the sixth point also have solution - database tables are going to be defined and represented as Hibernate classes in Java code.
 
-Therefore as a solution for third item i added following dependencies to pom.xml:
+Therefore as a solution for third item I added following dependencies to pom.xml:
 
 ```xml
-                <dependency>
-		    <groupId>com.h2database</groupId>
-		    <artifactId>h2</artifactId>
-		</dependency>
-
-		<dependency>
-		    <groupId>org.springframework.boot</groupId>
-		    <artifactId>spring-boot-starter-data-jpa</artifactId>
-		</dependency>
+    <dependency>
+        <groupId>com.h2database</groupId>
+        <artifactId>h2</artifactId>
+    </dependency>
+ 
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
 ```
+First dependency is self-explanatory. It is for H2. The second dependency - spring-boot-starter-jpa though does more. 
+Spring Data JPA is part of the larger Spring Data umbrella project. It makes it easier to implement JPA based repositories by eliminating the boilerplate code that has to be writen to execute queries, perform pagination etc when using other approaches.
 
+Official introduction present [here](https://spring.io/projects/spring-data-jpa) clearly states the benefits of its usage:
+
+_Spring Data JPA aims to significantly improve the implementation of data access layers by reducing the effort to the amount that’s actually needed. As a developer you write your repository interfaces, including custom finder methods, and Spring will provide the implementation automatically._
+
+The benefits described above are the reason why I chose Spring Data as a solution for seventh item - database is going to be accessed from Java code through Spring data.
+ 
 * Table of contents - TODO
 * Project initialization + starters - OK
 * Project structure - OK
@@ -566,5 +574,6 @@ Therefore as a solution for third item i added following dependencies to pom.xml
 * [How to use Log4j2 with Spring Boot](https://www.callicoder.com/spring-boot-log4j-2-example/)
 * [H2 Database Engine](http://www.h2database.com/html/main.html)
 * [Using Thymeleaf](https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html#what-is-thymeleaf)
+* [Spring Data JPA](https://spring.io/projects/spring-data-jpa)
 
 
