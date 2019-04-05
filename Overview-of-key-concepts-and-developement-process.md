@@ -579,7 +579,7 @@ public class GuestbookMessage {
         // hashcode & equals
 }
 ```
-And after it the repository class itself:
+And after it the simple repository class itself:
 
 ```java
 package cz.mpr.hydrobouda.jpa.repository;
@@ -607,6 +607,7 @@ public interface GuestbookMessageRepository extends JpaRepository<GuestbookMessa
 	public Page<GuestbookMessage> findAllByOrderByCreationDateDesc(Pageable pageable);
 }
 ```
+All the details on how to use Spring Data, write repository interfaces can be found in [Spring Data JPA reference documentation](https://docs.spring.io/spring-data/jpa/docs/current/reference/html/).
 
 * Table of contents - TODO
 * Project initialization + starters - OK
@@ -640,5 +641,6 @@ public interface GuestbookMessageRepository extends JpaRepository<GuestbookMessa
 * [H2 Database Engine](http://www.h2database.com/html/main.html)
 * [Using Thymeleaf](https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html#what-is-thymeleaf)
 * [Spring Data JPA](https://spring.io/projects/spring-data-jpa)
+* [Spring Data JPA reference documentation](https://docs.spring.io/spring-data/jpa/docs/current/reference/html/)
 
 
