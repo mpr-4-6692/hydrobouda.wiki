@@ -579,7 +579,7 @@ public class GuestbookMessage {
         // hashcode & equals
 }
 ```
-And after it the simple repository class itself:
+And after it the simple repository interface itself:
 
 ```java
 package cz.mpr.hydrobouda.jpa.repository;
@@ -609,10 +609,91 @@ public interface GuestbookMessageRepository extends JpaRepository<GuestbookMessa
 ```
 All the details on how to use Spring Data, write repository interfaces can be found in [Spring Data JPA reference documentation](https://docs.spring.io/spring-data/jpa/docs/current/reference/html/).
 
+### Controllers and services
+
+A concept common for MVC projects is used in here. The backend logic is mainly didived between controller and service classes. When controller is called from frontend, it's task is to retrieve input information and delegate its processing to appropriate service class which actualy does something useful and may return some output that is again processed inside the controller and finally returned back to frontend.
+
+Following snippet shows the code of GuestbookMVController class which is the controller class for guestbook feature:
+
+```java
+package cz.mpr.hydrobouda.mvc.controller;
+
+// imports
+
+@Controller
+public class GuestbookMVCController {
+	@Autowired
+	IGuestbookMessageService guestbookMessageService;
+	
+	private int pageNumber = 0; 
+	private int pageSize = 10;
+	
+	@GetMapping("/guestbook")
+	public String guestbook(Model model, @RequestParam("page") Optional<Integer> page, @RequestParam("size") Optional<Integer> size) {
+		page.ifPresent(p -> pageNumber = p);
+		size.ifPresent(s -> pageSize = s);
+
+		retrieveAndAddGuestbookMessagePageToModel(model, pageNumber, pageSize);
+        
+		return "guestbook";
+	}
+	
+	
+	@PostMapping("/guestbook")
+	public String saveGuestbookMessage(GuestbookMessage guestbookMessage, Model model) {
+		guestbookMessage.setCreationDate(new Date());
+		guestbookMessageService.saveGuestbookMessage(guestbookMessage);
+		
+		retrieveAndAddGuestbookMessagePageToModel(model, 0, pageSize);
+        
+		return "guestbook";
+	}	
+	
+	private void retrieveAndAddGuestbookMessagePageToModel(Model model, Integer pageNumber, Integer pageSize) {
+		Page<GuestbookMessage> guestbookMessagePage = guestbookMessageService.findAllGuestbookMessagesPaginated(PageRequest.of(pageNumber, pageSize));
+		model.addAttribute("guestbookMessagePage", guestbookMessagePage);
+        model.addAttribute("guestbookMessage", new GuestbookMessage());
+        
+        MVCControllerHelper.addPageNumbersToModel(guestbookMessagePage, "pageNumbers", model);
+	}
+}
+```
+
+It contains methods mapped to appropriate HTTP methods that are called when guestbook messages retrieval is needed or the creation of a new message is intitialized from frontend. Related service class - GuestbookMessageService - where the calls from controller are delegated to looks like this:
+
+```java
+
+// imports
+
+@Service
+public class GuestbookMessageService implements IGuestbookMessageService {
+
+	@Autowired
+	private GuestbookMessageRepository guestbookMessageRepository;
+	
+	@Override
+	public Page<GuestbookMessage> findAllGuestbookMessagesPaginated(Pageable pageable) {
+		return guestbookMessageRepository.findAllByOrderByCreationDateDesc(pageable);
+	}
+	
+	@Override
+	public GuestbookMessage saveGuestbookMessage(GuestbookMessage message) {
+		return guestbookMessageRepository.save(message);
+	}
+	
+	@Override
+	public void deleteGuestbookMessage(Long id) {
+		guestbookMessageRepository.deleteById(id);
+	}
+}
+```
+
+It can be clearly seen from the snippet that the service class just simply calls appropriate methods of autowired implementation of guestbook message repository interface. As was explained above that is the place where communication with database happens.
+
 * Table of contents - TODO
 * Project initialization + starters - OK
 * Project structure - OK
-* Dependencies - TODO - add used dependencies to appropriate sections
+* Dependencies - OK
 * Configuration + autoconfiguration - OK
 * Profiles - OK
 * Logging (Log4j2) - OK
@@ -622,7 +703,7 @@ All the details on how to use Spring Data, write repository interfaces can be fo
 * Spring Devtools - OK
 * Guestbook feature - overview - OK
 * Guestbook feature - data (Spring Data) - OK
-* Guestbook feature - backend (Spring MVC) - TODO
+* Guestbook feature - backend (Spring MVC) - OK
 * Guestbook feature - frontend (Thymeleaf) - TODO
 * Guestbook feature - REST API - TODO
 * Guestbook feature - Spring Security - TODO
@@ -631,7 +712,7 @@ All the details on how to use Spring Data, write repository interfaces can be fo
 * ???
 
 # Sources of information
-* [Spring Boot Reference Guide](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/)
+* [Spring Boot Reference Guide](httdocs.spring.io/spring-boot/docs/current/reference/htmlsingle/)
 * [Spring Initializr](https://start.spring.io/)
 * [Baeldung](https://www.baeldung.com/)
 * [Spring Framework API](https://docs.spring.io/spring-framework/docs/current/javadoc-api/)
