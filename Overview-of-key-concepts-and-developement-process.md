@@ -692,7 +692,11 @@ It can be clearly seen from the snippet that the service class just simply calls
 
 ### GUI
 
-As was mentioned above, I decided to use Thymeleaf server-side template engine as the technology to develop application's frontend. In this section I am going to describe the folder structure of gui-related resources and the contents of an example template.
+As was mentioned above, I decided to use Thymeleaf server-side template engine as the technology to develop application frontend. Defined dependency on spring-boot-starter-parent artifact provides needed libraries and also provides default configuration for the usage of Thymeleaf. 
+
+Resources that compose the application frontend are placed under src/main/resources folder. Furthermore, templates and and fragments are placed under templates subfolder, while CSS and images are placed under static/css and static/img subfolders.
+
+
 
 * Table of contents - TODO
 * Project initialization + starters - OK
