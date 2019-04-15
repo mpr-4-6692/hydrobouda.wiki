@@ -611,7 +611,7 @@ All the details on how to use Spring Data, write repository interfaces can be fo
 
 ### Controllers and services
 
-A concept common for MVC projects is used in here. The backend logic is mainly didived between controller and service classes. When controller is called from frontend, it's task is to retrieve input information and delegate its processing to appropriate service class which actualy does something useful and may return some output that is again processed inside the controller and finally returned back to frontend.
+A concept common for MVC projects is used in here. The backend logic is mainly didived between controller and service classes. When controller that is mapped to handle specified URLs is called from frontend, its task is to retrieve input information and delegate its processing to appropriate service which actualy does something useful and may return some output that is again processed inside the controller and finally returned back to frontend.
 
 Following snippet shows the code of GuestbookMVController class which is the controller class for guestbook feature:
 
@@ -692,12 +692,79 @@ It can be clearly seen from the snippet that the service class just simply calls
 
 ### GUI
 
-As was mentioned above, I decided to use Thymeleaf server-side template engine as the technology to develop application frontend. Defined dependency on spring-boot-starter-parent artifact provides needed libraries and also provides default configuration for the usage of Thymeleaf. 
+As was mentioned above, I decided to use Thymeleaf server-side template engine as the technology to develop application frontend. Defined dependency on spring-boot-starter-parent artifact provides needed libraries and also default configuration. 
 
-Resources that compose the application frontend are placed under src/main/resources folder. Furthermore, templates and and fragments are placed under templates subfolder, while CSS and images are placed under static/css and static/img subfolders.
+Resources that compose the application frontend are placed under src/main/resources folder. Furthermore, templates and and fragments are placed under templates subfolder, while CSS and images are placed under static/css and static/img subfolders. There are no static javascript resources right now.
 
 ![Thymeleaf GUI resources folder structure](images/thymeleaf_resources_2.PNG)
 
+The key building element of Thymeleaf GUI is template. Following code serves as an example how one such simple template can look like. In fact, it is the home template - the application's landing page.
+
+```html
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- template head -->
+<head th:replace="fragment_head::head">
+</head>
+
+<!-- template body -->
+<body>
+	<!-- header -->
+	<div th:replace="fragment_header::header"></div>
+
+	<!-- headline -->
+	<div class="w3-container w3-blue-gray">
+		<h1>Welcome!</h1>
+	</div>
+
+	<!-- content -->
+	<div class="w3-container">
+		<h2>Motto: "Each day brings a plenty of possibilities... to fail" :-)</h2>
+		<p>
+			<img th:src="@{/img/trollface.jpg}"/>
+		</p>
+	</div>
+	
+	</body>
+</html>
+```
+
+Following kinds of content are present in the example:
+* classic HTML code
+* CSS
+* Thymeleaf custom attributes
+* Thymeleaf expression language
+* Thymeleaf fragments inclusion
+
+HTML and CSS content is used in common way. Basic structure and appearance of resulting page is defined through it. Values of Thymeleaf custom attributes are places where expression language expressions can be placed. In the example above they serve to specify the included head fragment and to evaluate URL of included image.
+
+What are fragments? I understand them as useful tool that enables to separate reusable frontend code and include it where it is needed. Therefore fragments help to eliminate code duplication. Fragment head refrenced from example of home template above contains links to static resources that are expected to be used in all the templates including home. It looks like this:
+
+```html
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+	<!-- head fragment -->
+	<head th:fragment="head">
+		<title>Hydrobouda - a place to be!</title>
+		
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+	
+		<!-- W3.css -->
+		<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+		<!-- custom CSS -->
+		<link rel="stylesheet" th:href="@{/css/style.css}"/>
+		<!-- Font Awesome icons -->
+		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css">
+	</head>
+	
+	<body>
+	</body>
+</html>
+```
 
 * Table of contents - TODO
 * Project initialization + starters - OK
@@ -713,7 +780,7 @@ Resources that compose the application frontend are placed under src/main/resour
 * Guestbook feature - overview - OK
 * Guestbook feature - data (Spring Data) - OK
 * Guestbook feature - backend (Spring MVC) - OK
-* Guestbook feature - frontend (Thymeleaf) - TODO
+* Guestbook feature - frontend (Thymeleaf) - OK
 * Guestbook feature - REST API - TODO
 * Guestbook feature - Spring Security - TODO
 * Actuator - TODO
