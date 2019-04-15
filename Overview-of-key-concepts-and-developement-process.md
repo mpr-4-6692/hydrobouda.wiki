@@ -765,6 +765,12 @@ What are fragments? I understand them as useful tool that enables to separate re
 	</body>
 </html>
 ```
+There is also one note worth mentioning. During developement of templates it is useful to set:
+
+```properties
+spring.thymeleaf.cache=false
+```
+to ensure that the changes to template code will apply immediately.
 
 * Table of contents - TODO
 * Project initialization + starters - OK
