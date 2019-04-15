@@ -696,6 +696,7 @@ As was mentioned above, I decided to use Thymeleaf server-side template engine a
 
 Resources that compose the application frontend are placed under src/main/resources folder. Furthermore, templates and and fragments are placed under templates subfolder, while CSS and images are placed under static/css and static/img subfolders.
 
+![Thymeleaf GUI resources fodle structure](images/thymeleaf_resources_2.png)
 
 
 * Table of contents - TODO
