@@ -690,6 +690,10 @@ public class GuestbookMessageService implements IGuestbookMessageService {
 
 It can be clearly seen from the snippet that the service class just simply calls appropriate methods of autowired implementation of guestbook message repository interface. As was explained above that is the place where communication with database happens.
 
+### GUI
+
+As was mentioned above, I decided to use Thymeleaf server-side template engine as the technology to develop application's frontend. In this section I am going to describe the folder structure of gui-related resources and the contents of an example template.
+
 * Table of contents - TODO
 * Project initialization + starters - OK
 * Project structure - OK
