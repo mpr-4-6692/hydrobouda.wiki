@@ -557,13 +557,6 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 
-/**
- * Representation of a single guestbook message.
- * 
- * @author MPR
- * @version 1.0
- *
- */
 @Entity
 public class GuestbookMessage {
 	@Id
@@ -591,13 +584,6 @@ import org.springframework.stereotype.Repository;
 
 import cz.mpr.hydrobouda.jpa.model.GuestbookMessage;
 
-/**
- * Spring Data GuestbookMessage repository interface.
- * 
- * @author MPR
- * @version 1.0
- *
- */
 @Repository
 public interface GuestbookMessageRepository extends JpaRepository<GuestbookMessage, Long>{
 	/**
@@ -609,7 +595,7 @@ public interface GuestbookMessageRepository extends JpaRepository<GuestbookMessa
 ```
 All the details on how to use Spring Data, write repository interfaces can be found in [Spring Data JPA reference documentation](https://docs.spring.io/spring-data/jpa/docs/current/reference/html/).
 
-### Controllers and services
+### Backend
 
 A concept common for MVC projects is used in here. The backend logic is mainly didived between controller and service classes. When controller that is mapped to handle specified URLs is called from frontend, its task is to retrieve input information and delegate its processing to appropriate service which actualy does something useful and may return some output that is again processed inside the controller and finally returned back to frontend.
 
@@ -690,7 +676,7 @@ public class GuestbookMessageService implements IGuestbookMessageService {
 
 It can be clearly seen from the snippet that the service class just simply calls appropriate methods of autowired implementation of guestbook message repository interface. As was explained above that is the place where communication with database happens.
 
-### GUI
+### Frontend
 
 As was mentioned above, I decided to use Thymeleaf server-side template engine as the technology to develop application frontend. Defined dependency on spring-boot-starter-parent artifact provides needed libraries and also default configuration. 
 
@@ -772,6 +758,46 @@ spring.thymeleaf.cache=false
 ```
 to ensure that the changes to template code will apply immediately.
 
+### REST API
+
+One of my goals was to provide REST API for CRUD operations with guestbook messages. At first I had thought that I would have to create it manually. Then I discovered that there is thing called Spring Data REST which can be included to project through the following dependency:
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-rest</artifactId>
+</dependency>
+```
+Spring Data REST is another member of the family of Spring projects and enables to realize exactly the functionality that I wanted to achieve. According to its official documentation it has following main features:
+
+_* Exposes a discoverable REST API for your domain model using HAL as media type._
+_* Exposes collection, item and association resources representing your model._
+_* Supports pagination via navigational links._
+_* Allows to dynamically filter collection resources._
+_* Exposes dedicated search resources for query methods defined in your repositories._
+_* Allows to hook into the handling of REST requests by handling Spring ApplicationEvents._
+_* Exposes metadata about the model discovered as ALPS and JSON Schema._
+_* Allows to define client specific representations through projections._
+_* Ships a customized variant of the HAL Browser to leverage the exposed metadata._
+_* Currently supports JPA, MongoDB, Neo4j, Solr, Cassandra, Gemfire._
+_* Allows advanced customizations of the default resources exposed._
+
+It means that just the presence of Spring Data REST dependency in the project now exposes REST API for exploring and manipulation with guestbook messages stored. Needed information that this REST API is based on is taken from the definition of GuestbookMessage entity class and GuestbookMessageRepository interface whse code was shown above.
+
+Exposed REST API can be now accessed through some client application which can be for example command line client, web browser or some specialized tool like Postman. 
+
+Useful thing would be to include some REST client right into the application itself. And that is exactly the case which the HAL browser is meant for. It is a tool that provides comfortable GUI for exploration of exposed REST API and making calls to it.
+
+Last thing that needs to be done is to define the base path for the REST API through following line of configuration:
+
+```properties
+spring.data.rest.base-path=/api
+```
+
+When this is done and the application is running then acessing the URL http://localhost:8080/hydrobouda/api results into opening the HAL browser directed to exposed REST API.
+
+![HAL browser - Spring Date REST API](images/hal_browser_rest_api.PNG)
+
 * Table of contents - TODO
 * Project initialization + starters - OK
 * Project structure - OK
@@ -805,5 +831,7 @@ to ensure that the changes to template code will apply immediately.
 * [Using Thymeleaf](https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html#what-is-thymeleaf)
 * [Spring Data JPA](https://spring.io/projects/spring-data-jpa)
 * [Spring Data JPA reference documentation](https://docs.spring.io/spring-data/jpa/docs/current/reference/html/)
+* [Spring Data REST](https://spring.io/projects/spring-data-rest)
+* [Spring REST and the HAL browser](https://www.baeldung.com/spring-rest-hal)
 
 
