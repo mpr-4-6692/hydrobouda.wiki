@@ -760,7 +760,7 @@ to ensure that the changes to template code will apply immediately.
 
 ### REST API
 
-One of my goals was to provide REST API for CRUD operations with guestbook messages. At first I had thought that I would have to create it manually. Then I discovered that there is thing called Spring Data REST which can be included to project through the following dependency:
+One of my goals was to provide REST API for CRUD operations with guestbook messages. At first I thought that manual approach would be needed. Then I discovered that there is a thing called Spring Data REST that makes this task much more simple and that can be included to project through the following dependency:
 
 ```xml
 <dependency>
@@ -770,17 +770,17 @@ One of my goals was to provide REST API for CRUD operations with guestbook messa
 ```
 Spring Data REST is another member of the family of Spring projects and enables to realize exactly the functionality that I wanted to achieve. According to its official documentation it has following main features:
 
-_* Exposes a discoverable REST API for your domain model using HAL as media type._
-_* Exposes collection, item and association resources representing your model._
-_* Supports pagination via navigational links._
-_* Allows to dynamically filter collection resources._
-_* Exposes dedicated search resources for query methods defined in your repositories._
-_* Allows to hook into the handling of REST requests by handling Spring ApplicationEvents._
-_* Exposes metadata about the model discovered as ALPS and JSON Schema._
-_* Allows to define client specific representations through projections._
-_* Ships a customized variant of the HAL Browser to leverage the exposed metadata._
-_* Currently supports JPA, MongoDB, Neo4j, Solr, Cassandra, Gemfire._
-_* Allows advanced customizations of the default resources exposed._
+* _Exposes a discoverable REST API for your domain model using HAL as media type._
+* _Exposes collection, item and association resources representing your model._
+* _Supports pagination via navigational links._
+* _Allows to dynamically filter collection resources._
+* _Exposes dedicated search resources for query methods defined in your repositories._
+* _Allows to hook into the handling of REST requests by handling Spring ApplicationEvents._
+* _Exposes metadata about the model discovered as ALPS and JSON Schema._
+* _Allows to define client specific representations through projections._
+* _Ships a customized variant of the HAL Browser to leverage the exposed metadata._
+* _Currently supports JPA, MongoDB, Neo4j, Solr, Cassandra, Gemfire._
+* _Allows advanced customizations of the default resources exposed._
 
 It means that just the presence of Spring Data REST dependency in the project now exposes REST API for exploring and manipulation with guestbook messages stored. Needed information that this REST API is based on is taken from the definition of GuestbookMessage entity class and GuestbookMessageRepository interface whse code was shown above.
 
