@@ -813,7 +813,7 @@ When this is done and the application is running then acessing the URL http://lo
 * Guestbook feature - data (Spring Data) - OK
 * Guestbook feature - backend (Spring MVC) - OK
 * Guestbook feature - frontend (Thymeleaf) - OK
-* Guestbook feature - REST API - TODO
+* Guestbook feature - REST API - OK
 * Guestbook feature - Spring Security - TODO
 * Actuator - TODO
 * Further Experiments - TODO
