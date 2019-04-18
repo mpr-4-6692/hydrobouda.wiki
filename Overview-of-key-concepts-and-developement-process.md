@@ -794,9 +794,35 @@ Last thing that needs to be done is to define the base path for the REST API thr
 spring.data.rest.base-path=/api
 ```
 
-When this is done and the application is running then acessing the URL http://localhost:8080/hydrobouda/api results into opening the HAL browser directed to exposed REST API.
+When this is done and the application is running then acessing the URL http://localhost:8080/hydrobouda/api/browser/index.html#/hydrobouda/api results into opening the HAL browser directed to exposed REST API of database resources.
 
-![HAL browser - Spring Date REST API](images/hal_browser_rest_api.PNG)
+![HAL browser - Spring Data REST API](images/hal_browser_rest_api.PNG)
+
+### Actuator
+
+Another thing that HAL browser is ideal to connect with is Actuator. It is a library offering features that help to monitor the runtime of application, gather metrics, understand traffic or state of database.
+
+Actuator is mainly used to expose operational information about the running application – health, metrics, info, dump, env, etc. It uses HTTP endpoints or JMX beans to enable us to interact with it.
+
+Actuator is included to the project through following dependency:
+
+```xml
+dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+```
+
+Once this dependency is on the classpath several endpoints are out of the box. With the latest version of Spring Boot, most of these endpoints are disabled by default so to be able to browse them i enabled them all through followin line in application configuration properties file:
+
+```properties
+management.endpoints.web.exposure.include=* 
+```
+Now, similar to REST API of database resources, acessing URL http://localhost:8080/hydrobouda/api/browser/index.html#/hydrobouda/actuator results into opening the HAL browser directed to exposed REST API endopoints of Actuator. It looks like this:
+
+![HAL browser - Actuator](images/hal_browser_actuator.PNG)
+
+# TODOs
 
 * Table of contents - TODO
 * Project initialization + starters - OK
@@ -833,5 +859,6 @@ When this is done and the application is running then acessing the URL http://lo
 * [Spring Data JPA reference documentation](https://docs.spring.io/spring-data/jpa/docs/current/reference/html/)
 * [Spring Data REST](https://spring.io/projects/spring-data-rest)
 * [Spring REST and the HAL browser](https://www.baeldung.com/spring-rest-hal)
+* [Spring Boot Actuator](https://www.baeldung.com/spring-boot-actuators)
 
 
