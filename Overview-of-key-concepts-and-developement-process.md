@@ -822,25 +822,25 @@ Now, similar to REST API of database resources, acessing URL http://localhost:80
 
 ![HAL browser - Actuator](images/hal_browser_actuator.PNG)
 
-Following list contains the name of most iportant endpoints that actuator provides:
+Following list contains the names of most important endpoints that actuator provides:
 
-*/auditevents – lists security audit-related events such as user login/logout
-*/beans – returns all available beans
-*/conditions – builds a report of conditions around auto-configuration
-*/configprops – allows us to fetch all @ConfigurationProperties beans
-*/env – returns the current environment properties
+* /auditevents – lists security audit-related events such as user login/logout
+* /beans – returns all available beans
+* /conditions – builds a report of conditions around auto-configuration
+* /configprops – allows us to fetch all @ConfigurationProperties beans
+*  /env – returns the current environment properties
 */health – summarises the health status of application
-*/heapdump – builds and returns a heap dump from the JVM used by application
-*/info – returns general information. It might be custom data, build information or details about the latest commit
-*/logfile – returns ordinary application logs
-*/loggers – enables us to query and modify the logging level of our application
-*/metrics – details metrics of our application. This might include generic metrics as well as custom ones
-*/scheduledtasks – provides details about every scheduled task within application
-*/sessions – lists HTTP sessions given we are using Spring Session
-*/shutdown – performs a graceful shutdown of the application
-*/threaddump – dumps the thread information of the underlying JVM
+* /heapdump – builds and returns a heap dump from the JVM used by application
+* /info – returns general information. It might be custom data, build information or details about the latest commit
+* /logfile – returns ordinary application logs
+* /loggers – enables us to query and modify the logging level of our application
+* /metrics – details metrics of our application. This might include generic metrics as well as custom ones
+* /scheduledtasks – provides details about every scheduled task within application
+* /sessions – lists HTTP sessions given we are using Spring Session
+* /shutdown – performs a graceful shutdown of the application
+* /threaddump – dumps the thread information of the underlying JVM
 
-More information on Actuator can be found in * [Spring Boot Reference Guide](httdocs.spring.io/spring-boot/docs/current/reference/htmlsingle/) and * [Spring Boot Actuator](https://www.baeldung.com/spring-boot-actuators).
+More information on Actuator can be found in [Spring Boot Reference Guide](httdocs.spring.io/spring-boot/docs/current/reference/htmlsingle/) and [Spring Boot Actuator](https://www.baeldung.com/spring-boot-actuators).
 
 # TODOs
 
@@ -861,7 +861,7 @@ More information on Actuator can be found in * [Spring Boot Reference Guide](htt
 * Guestbook feature - frontend (Thymeleaf) - OK
 * Guestbook feature - REST API - OK
 * Guestbook feature - Spring Security - TODO
-* Actuator - TODO
+* Actuator - OK
 * Further Experiments - TODO
 * ???
 
