@@ -842,6 +842,16 @@ Following list contains the names of most important endpoints that actuator prov
 
 More information on Actuator can be found in [Spring Boot Reference Guide](httdocs.spring.io/spring-boot/docs/current/reference/htmlsingle/) and [Spring Boot Actuator](https://www.baeldung.com/spring-boot-actuators).
 
+## Conclusion and further experiments
+
+I think that the main goal that I defined was acomplished and the most important parts of its solution were briefly described above. I learned how to initialize, develop and build a simple Spring Boot project, discovered new tools and acquired useful knowledge. But there is also much more that I would like to try and expriment with in the future:
+
+* learn how to deploy application to some real environment other than localhost and make it available
+* learn how to include only the configuration relevant for target environment into output archive
+* learn how to use spring security and provide simple user management and login functionalitz
+* try to use gradle instead of Maven as a build tool
+* ???
+
 # TODOs
 
 * Table of contents - TODO
@@ -862,7 +872,7 @@ More information on Actuator can be found in [Spring Boot Reference Guide](httdo
 * Guestbook feature - REST API - OK
 * Guestbook feature - Spring Security - TODO
 * Actuator - OK
-* Further Experiments - TODO
+* Further Experiments - OK
 * ???
 
 # Sources of information
