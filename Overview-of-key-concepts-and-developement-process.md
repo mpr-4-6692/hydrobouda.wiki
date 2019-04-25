@@ -33,7 +33,7 @@ _For example if the spring boot starter pom for jpa is included, an in-memory da
 To be able to use Spring Boot in it version vesion 2.1.3.RELEASE, which is the latest version in the time of writing this section, it is required to fulfill a few simple conditions:
 
 * Java 8 / 9 / 10 / 11 is available
-* Spring Framework 5.1.5.RELEASE is avalilable
+* Spring Framework 5.1.5.RELEASE is available
 
 ## How to install Spring Boot?
 
