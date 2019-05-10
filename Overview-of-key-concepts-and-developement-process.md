@@ -852,29 +852,6 @@ I think that the main goal that I defined was acomplished and the most important
 * try to use gradle instead of Maven as a build tool
 * ???
 
-# TODOs
-
-* Table of contents - TODO
-* Project initialization + starters - OK
-* Project structure - OK
-* Dependencies - OK
-* Configuration + autoconfiguration - OK
-* Profiles - OK
-* Logging (Log4j2) - OK
-* Database (H2) - OK
-* GUI (Thymeleaf) - OK
-* Build and execution of applicaton - OK
-* Spring Devtools - OK
-* Guestbook feature - overview - OK
-* Guestbook feature - data (Spring Data) - OK
-* Guestbook feature - backend (Spring MVC) - OK
-* Guestbook feature - frontend (Thymeleaf) - OK
-* Guestbook feature - REST API - OK
-* Guestbook feature - Spring Security - TODO
-* Actuator - OK
-* Further Experiments - OK
-* ???
-
 # Sources of information
 * [Spring Boot Reference Guide](httdocs.spring.io/spring-boot/docs/current/reference/htmlsingle/)
 * [Spring Initializr](https://start.spring.io/)
